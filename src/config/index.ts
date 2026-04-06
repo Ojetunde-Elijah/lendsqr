@@ -3,8 +3,19 @@ import path from 'path';
 
 dotenv.config({ path: path.join(__dirname, '../../.env') });
 
+// Guard: fail fast if required secrets are missing in production
+const requiredEnvVars = ['JWT_SECRET', 'DB_HOST', 'DB_USER', 'DB_NAME'];
+if (process.env.NODE_ENV === 'production') {
+  for (const key of requiredEnvVars) {
+    if (!process.env[key]) {
+      throw new Error(`Missing required environment variable: ${key}`);
+    }
+  }
+}
+
 export default {
   port: process.env.PORT || 3000,
+  nodeEnv: process.env.NODE_ENV || 'development',
   jwtSecret: process.env.JWT_SECRET || 'super_secret_jwt_key',
   db: {
     host: process.env.DB_HOST || 'localhost',
@@ -14,7 +25,7 @@ export default {
     database: process.env.DB_NAME || 'lendsqr_wallet',
   },
   adjutor: {
-    apiKey: process.env.ADJUTOR_API_KEY || 'dummy_key',
+    apiKey: process.env.ADJUTOR_API_KEY || '',
     baseUrl: process.env.ADJUTOR_BASE_URL || 'https://adjutor.lendsqr.com/v2',
   },
 };

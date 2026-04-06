@@ -13,12 +13,11 @@ export const requireAuth = (req: Request, res: Response, next: NextFunction): vo
   const token = authHeader.split(' ')[1];
 
   try {
+    // Verify and attach fully-typed user payload to req.user (defined in src/types/express.d.ts)
     const payload = jwt.verify(token, config.jwtSecret) as { userId: number; email: string };
-    // Attach user to request object for use in controllers
-    (req as any).user = payload;
+    req.user = payload;
     next();
-  } catch (error) {
+  } catch {
     res.status(401).json({ error: 'Unauthorized: invalid token' });
-    return;
   }
 };
