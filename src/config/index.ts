@@ -3,7 +3,6 @@ import path from 'path';
 
 dotenv.config({ path: path.join(__dirname, '../../.env') });
 
-// Guard: fail fast if required secrets are missing in production
 const requiredEnvVars = ['JWT_SECRET', 'DB_HOST', 'DB_USER', 'DB_NAME'];
 if (process.env.NODE_ENV === 'production') {
   for (const key of requiredEnvVars) {

@@ -3,10 +3,6 @@ import db from '../db';
 import { AdjutorService } from './adjutor.service';
 
 export class UserService {
-  /**
-   * Registers a new user and provisions a wallet.
-   * Throws if the email is already taken or if the user is blacklisted.
-   */
   static async registerUser(userData: {
     email: string;
     password: string;
@@ -15,13 +11,11 @@ export class UserService {
   }) {
     const { email, password, first_name, last_name } = userData;
 
-    // Check Adjutor Karma blacklist before anything else
     const isBlacklisted = await AdjutorService.isBlacklisted(email);
     if (isBlacklisted) {
       throw new Error('User is blacklisted');
     }
 
-    // Duplicate email guard — business rule belongs in the service, not the controller
     const existingUser = await db('users').where({ email }).first();
     if (existingUser) {
       throw new Error('Email already exists');
@@ -30,7 +24,6 @@ export class UserService {
     const password_hash = await bcrypt.hash(password, 10);
 
     return await db.transaction(async (trx) => {
-      // Create user record
       const [userId] = await trx('users').insert({
         email,
         password_hash,
@@ -38,7 +31,6 @@ export class UserService {
         last_name,
       });
 
-      // Provision a wallet immediately upon registration
       await trx('wallets').insert({
         user_id: userId,
         balance: 0.0,

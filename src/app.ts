@@ -1,5 +1,4 @@
 import express from 'express';
-// import routes later
 
 import routes from './routes';
 import { errorHandler } from './middlewares/error.middleware';

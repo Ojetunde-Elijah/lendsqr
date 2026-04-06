@@ -3,9 +3,6 @@ import { WalletService } from '../services/wallet.service';
 import { fundSchema, transferSchema, withdrawSchema } from '../validators/wallet.validator';
 
 export class WalletController {
-  /**
-   * Fund authenticated user's wallet
-   */
   static async fund(req: Request, res: Response, next: NextFunction) {
     try {
       const { error, value } = fundSchema.validate(req.body);
@@ -23,9 +20,6 @@ export class WalletController {
     }
   }
 
-  /**
-   * Transfer funds from authenticated user's wallet to another user
-   */
   static async transfer(req: Request, res: Response, next: NextFunction) {
     try {
       const { error, value } = transferSchema.validate(req.body);
@@ -43,9 +37,6 @@ export class WalletController {
     }
   }
 
-  /**
-   * Withdraw funds from authenticated user's wallet
-   */
   static async withdraw(req: Request, res: Response, next: NextFunction) {
     try {
       const { error, value } = withdrawSchema.validate(req.body);
@@ -63,9 +54,6 @@ export class WalletController {
     }
   }
 
-  /**
-   * Get authenticated user's wallet balance
-   */
   static async getBalance(req: Request, res: Response, next: NextFunction) {
     try {
       const userId = req.user!.userId;

@@ -3,7 +3,6 @@ import { AdjutorService } from '../services/adjutor.service';
 
 jest.mock('axios');
 
-// Suppress console output that leaks into test runner output
 const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 const mockAxios = axios as jest.Mocked<typeof axios>;
 
@@ -35,7 +34,6 @@ describe('AdjutorService', () => {
 
       const result = await AdjutorService.isBlacklisted('any.user@example.com');
 
-      // Fail-open: allow the user through on API downtime rather than blocking valid users
       expect(result).toBe(false);
     });
 

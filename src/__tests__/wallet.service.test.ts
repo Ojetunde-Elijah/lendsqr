@@ -5,14 +5,6 @@ jest.mock('../db', () => ({
   transaction: jest.fn(),
 }));
 
-// --------------------------------------------------------------
-// Helpers
-// --------------------------------------------------------------
-
-/**
- * Builds a mock Knex transaction function whose table calls return
- * the wallet rows provided and record any updates/inserts.
- */
 function buildMockTrx(wallets: Record<number, { id: number; user_id: number; balance: string }>) {
   const mockTrx = jest.fn();
 
@@ -22,7 +14,6 @@ function buildMockTrx(wallets: Record<number, { id: number; user_id: number; bal
     const userId = condition.user_id;
     const walletId = condition.id;
 
-    // Lookup by user_id (for read)
     if (userId !== undefined) {
       return {
         forUpdate: jest.fn().mockReturnValue({
@@ -32,7 +23,6 @@ function buildMockTrx(wallets: Record<number, { id: number; user_id: number; bal
       };
     }
 
-    // Lookup by id (for update)
     if (walletId !== undefined) {
       return {
         update: jest.fn().mockResolvedValue(1),
@@ -54,14 +44,9 @@ function mockTransaction(mockTrx: jest.Mock) {
   (db.transaction as jest.Mock).mockImplementation(async (callback) => callback(mockTrx));
 }
 
-// --------------------------------------------------------------
-
 describe('WalletService', () => {
   afterEach(() => jest.clearAllMocks());
 
-  // ============================================================
-  // fundWallet
-  // ============================================================
   describe('fundWallet', () => {
     it('throws if amount is zero', async () => {
       await expect(WalletService.fundWallet(1, 0)).rejects.toThrow('Amount must be greater than 0');
@@ -97,9 +82,6 @@ describe('WalletService', () => {
     });
   });
 
-  // ============================================================
-  // transferFunds
-  // ============================================================
   describe('transferFunds', () => {
     it('throws if amount is zero', async () => {
       await expect(WalletService.transferFunds(1, 2, 0)).rejects.toThrow(
@@ -146,14 +128,11 @@ describe('WalletService', () => {
       const result = await WalletService.transferFunds(1, 2, 500);
 
       expect(result.amount).toBe(500);
-      expect(result.balance).toBe(1500); // 2000 - 500
+      expect(result.balance).toBe(1500);
       expect(result).toHaveProperty('reference');
     });
   });
 
-  // ============================================================
-  // withdrawFunds
-  // ============================================================
   describe('withdrawFunds', () => {
     it('throws if amount is zero', async () => {
       await expect(WalletService.withdrawFunds(1, 0)).rejects.toThrow(
@@ -192,7 +171,7 @@ describe('WalletService', () => {
       const result = await WalletService.withdrawFunds(1, 300);
 
       expect(result.amount).toBe(300);
-      expect(result.newBalance).toBe(700); // 1000 - 300
+      expect(result.newBalance).toBe(700);
       expect(result).toHaveProperty('reference');
     });
   });

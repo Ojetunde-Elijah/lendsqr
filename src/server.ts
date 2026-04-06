@@ -4,7 +4,6 @@ import db from './db';
 
 const startServer = async () => {
   try {
-    // Test database connection
     await db.raw('SELECT 1');
     console.log('Database connection successful');
 

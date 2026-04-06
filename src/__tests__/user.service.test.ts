@@ -3,7 +3,6 @@ import { AdjutorService } from '../services/adjutor.service';
 import db from '../db';
 import bcrypt from 'bcryptjs';
 
-// Mock the entire db module and AdjutorService
 jest.mock('../db', () => {
   const mockTrx = jest.fn();
   return Object.assign(
@@ -12,7 +11,6 @@ jest.mock('../db', () => {
     })),
     {
       transaction: jest.fn(),
-      // Allow calling db('table') directly
     },
   );
 });
@@ -45,7 +43,6 @@ describe('UserService', () => {
     it('throws if the email already exists', async () => {
       mockAdjutor.isBlacklisted.mockResolvedValue(false);
 
-      // db('users').where().first() returns an existing user
       mockDb.mockReturnValue({
         where: jest.fn().mockReturnValue({
           first: jest.fn().mockResolvedValue({ id: 99, email: userData.email }),
@@ -58,7 +55,6 @@ describe('UserService', () => {
     it('registers a user and provisions a wallet atomically', async () => {
       mockAdjutor.isBlacklisted.mockResolvedValue(false);
 
-      // No existing user
       mockDb.mockReturnValue({
         where: jest.fn().mockReturnValue({
           first: jest.fn().mockResolvedValue(null),
@@ -67,7 +63,6 @@ describe('UserService', () => {
 
       (mockBcrypt.hash as jest.Mock).mockResolvedValue('hashed_password');
 
-      // Mock transaction
       const mockTrxFn = jest.fn();
       mockTrxFn.mockImplementation((table: string) => {
         if (table === 'users') return { insert: jest.fn().mockResolvedValue([1]) };

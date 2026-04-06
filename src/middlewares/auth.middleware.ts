@@ -13,7 +13,6 @@ export const requireAuth = (req: Request, res: Response, next: NextFunction): vo
   const token = authHeader.split(' ')[1];
 
   try {
-    // Verify and attach fully-typed user payload to req.user (defined in src/types/express.d.ts)
     const payload = jwt.verify(token, config.jwtSecret) as { userId: number; email: string };
     req.user = payload;
     next();

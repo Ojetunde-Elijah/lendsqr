@@ -23,7 +23,6 @@ export async function up(knex: Knex): Promise<void> {
     table.string('currency', 3).notNullable().defaultTo('NGN');
     table.timestamps(true, true);
 
-    // Index for frequent lookups by user_id in wallet queries
     table.index(['user_id']);
   });
 
@@ -43,7 +42,6 @@ export async function up(knex: Knex): Promise<void> {
     table.json('metadata').nullable();
     table.timestamps(true, true);
 
-    // Index for frequent lookups by wallet_id in transaction history queries
     table.index(['wallet_id']);
   });
 }

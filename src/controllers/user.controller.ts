@@ -7,9 +7,6 @@ import db from '../db';
 import { registerSchema, loginSchema } from '../validators/user.validator';
 
 export class UserController {
-  /**
-   * Register a new user
-   */
   static async register(req: Request, res: Response, next: NextFunction) {
     try {
       const { error, value } = registerSchema.validate(req.body);
@@ -17,7 +14,6 @@ export class UserController {
 
       const user = await UserService.registerUser(value);
 
-      // Faux token-based authentication: generate token upon registration
       const token = jwt.sign({ userId: user.id, email: user.email }, config.jwtSecret, {
         expiresIn: '1d',
       });
@@ -31,9 +27,6 @@ export class UserController {
     }
   }
 
-  /**
-   * Faux login to obtain a JWT token
-   */
   static async login(req: Request, res: Response, next: NextFunction) {
     try {
       const { error, value } = loginSchema.validate(req.body);
