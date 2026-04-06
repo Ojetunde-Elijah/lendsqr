@@ -4,13 +4,16 @@ import config from '../config';
 const knexConfig: { [key: string]: Knex.Config } = {
   development: {
     client: 'mysql2',
-    connection: {
-      host: config.db.host,
-      port: config.db.port,
-      user: config.db.user,
-      password: config.db.password,
-      database: config.db.database,
-    },
+    connection: config.db.url 
+      ? { uri: config.db.url, ssl: config.db.ssl ? { rejectUnauthorized: false } : false }
+      : {
+          host: config.db.host,
+          port: config.db.port,
+          user: config.db.user,
+          password: config.db.password,
+          database: config.db.database,
+          ssl: config.db.ssl ? { rejectUnauthorized: false } : false,
+        },
     pool: {
       min: 2,
       max: 10,
@@ -26,13 +29,16 @@ const knexConfig: { [key: string]: Knex.Config } = {
 
   test: {
     client: 'mysql2',
-    connection: {
-      host: config.db.host,
-      port: config.db.port,
-      user: config.db.user,
-      password: config.db.password,
-      database: `${config.db.database}_test`,
-    },
+    connection: config.db.url 
+      ? { uri: `${config.db.url}_test`, ssl: config.db.ssl ? { rejectUnauthorized: false } : false }
+      : {
+          host: config.db.host,
+          port: config.db.port,
+          user: config.db.user,
+          password: config.db.password,
+          database: `${config.db.database}_test`,
+          ssl: config.db.ssl ? { rejectUnauthorized: false } : false,
+        },
     pool: {
       min: 1,
       max: 5,

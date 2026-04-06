@@ -23,6 +23,8 @@ export default {
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME || 'lendsqr_wallet',
+    ssl: process.env.DB_SSL === 'true' || process.env.NODE_ENV === 'production',
+    url: process.env.DATABASE_URL,
   },
   adjutor: {
     apiKey: process.env.ADJUTOR_API_KEY || '',
