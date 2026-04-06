@@ -48,6 +48,27 @@ const knexConfig: { [key: string]: Knex.Config } = {
       directory: './migrations',
     },
   },
+  production: {
+    client: 'mysql2',
+    connection: config.db.url 
+      ? { uri: config.db.url, ssl: config.db.ssl ? { rejectUnauthorized: false } : false }
+      : {
+          host: config.db.host,
+          port: config.db.port,
+          user: config.db.user,
+          password: config.db.password,
+          database: config.db.database,
+          ssl: config.db.ssl ? { rejectUnauthorized: false } : false,
+        },
+    pool: {
+      min: 2,
+      max: 10,
+    },
+    migrations: {
+      tableName: 'knex_migrations',
+      directory: './migrations',
+    },
+  },
 };
 
 export default knexConfig;
